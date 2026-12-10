@@ -278,7 +278,7 @@ footer p{margin:0 0 10px}
 
 <nav class="modes noprint" id="modes" aria-label="使い方を選ぶ">
   <a class="mode" href="./" aria-current="page"><b>支援をさがす</b><small>時期・困りごとから</small></a>
-  <a class="mode" href="create-doc/"><b>書類をつくる</b><small>医療証・手当など<span style="white-space:nowrap">6種類</span></small></a>
+  <a class="mode" href="create-doc/"><b>書類をつくる</b><small>医療証・手当など<span style="white-space:nowrap">7種類</span></small></a>
 </nav>
 <div id="view-guide">
 <nav class="nav" aria-label="時期で選ぶ">
@@ -317,7 +317,7 @@ footer p{margin:0 0 10px}
 <script>
 (function(){
   // 旧URL（#forms や #reissue など）は書類ページへ
-  var h=(location.hash||'').slice(1),ids=["reissue","hreissue","change","bank","refund","hrefund"];
+  var h=(location.hash||'').slice(1),ids=["reissue","hreissue","change","bank","refund","hrefund","tsmark"];
   if(h==='forms') location.replace('create-doc/');
   else if(ids.indexOf(h)>-1) location.replace('create-doc/#'+h);
 })();

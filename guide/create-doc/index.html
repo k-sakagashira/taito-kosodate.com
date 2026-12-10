@@ -275,13 +275,13 @@ footer p{margin:0 0 10px}
 </nav>
 <main class="forms-wrap" id="view-forms">
   <h2>手続きの書類をつくる</h2>
-  <p class="intro">スマホで入力すると、子育て支援課に出す書類ができあがります。6種類の用紙に対応しています。</p>
+  <p class="intro">スマホで入力すると、区に出す書類ができあがります。7種類の用紙に対応しています。</p>
 
   
 
   <div class="notice noprint">
     <b>はじめに読んでください</b>
-    台東区の公式サイトではありません。区の公開している様式をもとに、項目を再現した書類です。提出する前に、子育て支援課 給付担当（03-5246-1232）へ、この書式で受け付けてもらえるか確認してください。入力した内容はこの端末の中だけで処理され、送信も保存もしません。
+    台東区の公式サイトではありません。区の公開している様式をもとに、項目を再現した書類です。提出する前に、担当の課（医療証・手当は子育て支援課 給付担当 03-5246-1232、TSマークは交通対策課 交通安全担当 03-5246-1288）へ、この書式で受け付けてもらえるか確認してください。入力した内容はこの端末の中だけで処理され、送信も保存もしません。
   </div>
 
   <div class="tabs noprint" role="tablist" id="tabs"></div>
@@ -303,13 +303,13 @@ footer p{margin:0 0 10px}
   <p class="preview-title noprint">プレビュー（このまま出力されます）</p>
   <div class="sheet-frame" id="frame"><div class="sheet" id="sheet"></div></div>
 
-  <p class="foot noprint">区の様式は改訂されることがあります。最新の様式は <a href="https://www.city.taito.lg.jp/benri/download/kosodateshien/index.html" target="_blank" rel="noopener">台東区「子育て支援課の申請書ダウンロード」</a> で確認できます。</p>
+  <p class="foot noprint">区の様式は改訂されることがあります。最新の様式は <a href="https://www.city.taito.lg.jp/benri/download/kosodateshien/index.html" target="_blank" rel="noopener">台東区「子育て支援課の申請書ダウンロード」</a> で確認できます。TSマークの様式は <a href="https://www.city.taito.lg.jp/kenchiku/kotsu/kotsuanzen/TS-mark.html" target="_blank" rel="noopener">台東区「TSマーク取得費用の助成」</a> にあります。</p>
 </main>
 <footer class="noprint">
   <div class="in">
     <p>このページは、台東区の公式ホームページ「こんにちは 赤ちゃん」と、そこからたどれる各ページの内容をもとにした、「未来へつなぐバトン」がまとめたものです。台東区が作ったものではありません。</p>
     <p><a href="../about/">このサイトについて（ご利用にあたって・プライバシー・お問い合わせ）</a></p>
-    <p>書類づくりのページは、区が公開している様式をもとに項目を再現したものです。提出前に、子育て支援課 給付担当（03-5246-1232）へこの書式で受け付けてもらえるか確認してください。</p>
+    <p>書類づくりのページは、区が公開している様式をもとに項目を再現したものです。提出前に、担当の課（子育て支援課 給付担当 03-5246-1232／交通対策課 交通安全担当 03-5246-1288）へこの書式で受け付けてもらえるか確認してください。</p>
     <p>金額・日程・条件は変わることがあります。申し込む前に、必ず各項目の「区のページ」か窓口で最新の内容を確認してください。</p>
     <p>出典：<a href="https://www.city.taito.lg.jp/kosodatekyouiku/kosodate/mokutei/kenkou_iryou/shussan/akatyankosodateinfo.html">台東区ホームページ（こんにちは 赤ちゃん～赤ちゃんが生まれた方へ～）</a></p>
   </div>
@@ -689,7 +689,100 @@ footer p{margin:0 0 10px}
     sheet:function(s){return refundSheet(s,true)}
   };
 
-  var order=['reissue','hreissue','change','bank','refund','hrefund'];
+  function chk(label,sel){return (sel?'☑':'□')+' '+esc(label)}
+  function wd(iso){if(!iso)return '　　　　年　　月　　日';var p=iso.split('-').map(Number);return p[0]+'年'+p[1]+'月'+p[2]+'日'}
+  var TS_KIND=['赤・新規（上限1,000円）','赤・その他（上限2,000円）','緑・新規（上限1,500円）','緑・その他（上限2,500円）'];
+  FORMS.tsmark={
+    tab:'自転車TSマークの助成',
+    title:'台東区TSマーク取得費用助成金交付申請書兼請求書',
+    sub:'自転車のTSマーク（点検整備・保険つき）を区内の協力店で取った時に、費用の一部が戻ってくる助成の申請書です。',
+    todo:[
+      '申請できるのは、TSマークを取った日から1年以内です。区内の事業協力店で取った、自分で使う自転車が対象です。',
+      'TSマーク付帯保険加入証（控え）、領収証（原本）、本人確認書類（運転免許証・マイナンバーカードなど）を持っていきます。',
+      '右上の日付は空欄のまま持っていきます。',
+      '代理の方が窓口に行く時・口座の名義が申請者と違う時は、委任状欄を書き、申請者の印鑑（スタンプ印は不可）を押します。',
+      '提出先は区役所5階 交通対策課、または区民事務所・分室です（郵送ではありません）。問い合わせ：交通対策課 交通安全担当 03-5246-1288'
+    ],
+    fields:[
+      {t:'group',l:'窓口に来る方・口座の名義'},
+      {t:'radio',k:'visitor',l:'窓口に来る方は',o:['申請者本人','代理人']},
+      {t:'radio',k:'payee',l:'口座の名義は',o:['申請者本人','代理人']},
+      {t:'group',l:'申請者（TSマーク保険に入った方）'},
+      {t:'tel',k:'zip',l:'郵便番号',max:8,ph:'例：110-0015'},
+      {t:'text',k:'addr',l:'住所（「台東区」のあと）',ph:'例：東上野4-5-6-501'},
+      {t:'text',k:'name',l:'氏名'},
+      {t:'tel',k:'tel',l:'電話番号',ph:'例：03-5246-1111'},
+      {t:'group',l:'TSマーク'},
+      {t:'date',k:'tsdate',l:'TSマークを取った日（領収書の日付）'},
+      {t:'radio',k:'tskind',l:'種類',o:TS_KIND,h:'新規＝自転車を新しく買った時。その他＝持っている自転車で取った時。'},
+      {t:'tel',k:'amount',l:'申請額（円）',max:6,ph:'例：2500',h:'取得費用が上限より安ければ実費、上限を超えていれば上限額を書きます。'},
+      {t:'text',k:'shop',l:'整備店名',ph:'例：○○サイクル'},
+      {t:'group',l:'振込先の口座'},
+      {t:'text',k:'bank',l:'金融機関の名前'},
+      {t:'radio',k:'banktype',l:'金融機関の種類',o:['銀行','信用金庫','信用組合']},
+      {t:'text',k:'branch',l:'支店の名前'},
+      {t:'radio',k:'branchtype',l:'支店・出張所',o:['支店','出張所']},
+      {t:'radio',k:'dtype',l:'預金の種類',o:['普通','その他']},
+      {t:'text',k:'dother',l:'「その他」の内容'},
+      {t:'tel',k:'acct',l:'口座番号（7けた）',max:7},
+      {t:'text',k:'holderKana',l:'口座名義（フリガナ）',ph:'例：タイトウ ハナコ',h:'ひらがなで入力してもカタカナに直します。'},
+      {t:'text',k:'holder',l:'口座名義（漢字など）'},
+      {t:'group',l:'委任状（代理人がいる時だけ）'},
+      {t:'date',k:'idate',l:'委任状を書いた日'},
+      {t:'text',k:'a1name',l:'①窓口に来る代理人の氏名'},
+      {t:'text',k:'a1addr',l:'①窓口に来る代理人の住所'},
+      {t:'text',k:'a2name',l:'②口座名義人（代理人）の氏名'},
+      {t:'text',k:'a2addr',l:'②口座名義人（代理人）の住所'}
+    ],
+    sheet:function(s){
+      var d=(s.tsdate||'').split('-'),y=Array.from(d[0]||''),m=d[1]||'',dd=d[2]||'';
+      var dateCells='（西暦）'+cells(y,4,false)+' 年 '+cells(m?Array.from(m):[],2,false)+' 月 '+cells(dd?Array.from(dd):[],2,false)+' 日';
+      var amt=digits(s.amount).join('');amt=amt?Number(amt).toLocaleString('ja-JP'):'';
+      var k=function(i){return chk(TS_KIND[i].replace(/^.・/,'').replace('（',' （'),s.tskind===TS_KIND[i])};
+      var proxy=s.visitor==='代理人'||s.payee==='代理人';
+      var ln='border-bottom:1px solid #000;min-height:6mm;padding-top:1mm';
+      return '<div class="dense">'
+      +'<div class="row2"><span class="no">第１号様式（第６条関係）</span><span class="small">（西暦）　　　　年　　　月　　　日</span></div>'
+      +'<div class="row2" style="align-items:flex-end"><h2 style="flex:1;margin:3mm 0 1mm">台東区TSマーク取得費用助成金交付申請書兼請求書</h2><span class="small" style="text-align:center;border:1px dotted #000;border-radius:50%;width:15mm;height:15mm;display:flex;align-items:center;justify-content:center;line-height:1.2">捨印<br>(任意)</span></div>'
+      +'<p>台東区長　殿</p>'
+      +'<p style="margin:1.5mm 0 2mm">　台東区ＴＳマーク取得費用助成金交付要綱の規定に基づき、下記のとおり関係書類を添えて交付申請します。また、助成金の振込みについては、下記の口座へ入金いただくよう請求します。</p>'
+      +'<p><b>１．窓口に来た方は、ＴＳマーク保険加入者ですか。</b></p>'
+      +'<p class="box" style="padding:1mm 4mm">'+chk('1.申請者（保険加入者）本人',s.visitor==='申請者本人')+'　　　　'+chk('2.代理人（委任状欄①を記入）',s.visitor==='代理人')+'</p>'
+      +'<p class="mt"><b>２．口座名義人は、ＴＳマーク保険加入者ですか。</b></p>'
+      +'<p class="box" style="padding:1mm 4mm">'+chk('1.申請者（保険加入者）本人',s.payee==='申請者本人')+'　　　　'+chk('2.代理人（委任状欄②を記入）',s.payee==='代理人')+'</p>'
+      +'<p class="mt"><b>３．請求書</b></p>'
+      +'<table class="t"><colgroup><col style="width:34mm"><col></colgroup>'
+      +'<tr><th>申請者（保険加入者）<br>住所</th><td>（〒 '+esc(s.zip)+' ）<br>台東区 '+esc(s.addr)+'</td></tr>'
+      +'<tr><th>申請者（保険加入者）<br>氏名</th><td><div class="row2"><span style="font-size:11pt">'+esc(s.name)+'</span><span>㊞ <span class="small">（委任状を使用する場合は押印必須）</span></span></div></td></tr>'
+      +'<tr><th>電話番号</th><td>'+esc(s.tel)+'</td></tr>'
+      +'<tr><th>申請額（請求額）</th><td style="text-align:right;padding-right:20mm;font-size:11pt">'+esc(amt)+'　円</td></tr>'
+      +'<tr><th>TSマーク取得年月日<br>（領収書の日付）</th><td>'+dateCells+'</td></tr>'
+      +'<tr><th>種別区分</th><td><div class="row2" style="align-items:flex-start"><span><b>赤色TSマーク</b><br>'+k(0)+'<br>'+k(1)+'</span><span><b>緑色TSマーク</b><br>'+k(2)+'<br>'+k(3)+'</span></div></td></tr>'
+      +'<tr><th>整備店名</th><td style="font-size:11pt">'+esc(s.shop)+'</td></tr></table>'
+      +'<p class="mt"><b>４．助成金振込先口座</b></p>'
+      +'<table class="t"><colgroup><col style="width:34mm"><col></colgroup>'
+      +'<tr><th>金融機関名</th><td><div class="row2"><span>'+esc(s.bank)+'　'+['銀行','信用金庫','信用組合'].map(function(o){return chk(o,s.banktype===o)}).join(' ')+'</span><span>'+esc(s.branch)+'　'+['支店','出張所'].map(function(o){return chk(o,s.branchtype===o)}).join(' ')+'</span></div></td></tr>'
+      +'<tr><th>預金種目</th><td><div class="row2"><span>'+chk('1.普通',s.dtype==='普通')+'　'+chk('2.その他（'+(s.dtype==='その他'?s.dother||'':'　　')+'）',s.dtype==='その他')+'</span><span><span class="small">口座番号（7桁）</span> '+cells(digits(s.acct),7,true)+'</span></div></td></tr>'
+      +'<tr><th>（フリガナ）</th><td>'+esc(kata(s.holderKana))+'</td></tr>'
+      +'<tr><th>口座名義※</th><td style="font-size:11pt">'+esc(s.holder)+'</td></tr></table>'
+      +'<p class="small" style="text-align:right">※申請者（保険加入者）と口座名義が異なる場合は、委任状欄②の記載が必要です</p>'
+      +'<p class="mt"><b>５．委任状</b>（1.または2.で代理人を選択した場合はご記入ください。）</p>'
+      +'<div class="box" style="padding:2mm 4mm">'
+      +'<p>（西暦）'+esc(proxy||s.idate?wd(s.idate):'　　　　年　　月　　日')+'</p>'
+      +'<p>　私は下記の者を代理人として、台東区ＴＳマーク取得費用助成金に関する以下の権限を委任します。</p>'
+      +'<div class="row2" style="'+ln+';margin:1.5mm 0 2mm 6mm"><span>委任者（申請者）氏名　'+esc(proxy?s.name:'')+'</span><span>㊞ <span class="small">（申請者氏名欄の印と同一のもの）</span></span></div>'
+      +'<p>'+chk('①助成金の申請に関する権限',s.visitor==='代理人')+'</p>'
+      +'<div class="row2" style="margin:0 0 2mm 6mm;align-items:flex-end"><span style="flex:1;'+ln+'"><span class="small">代理人氏名（来庁者）</span><br>'+esc(s.a1name)+'</span><span style="flex:2;'+ln+'"><span class="small">住所</span><br>'+esc(s.a1addr)+'</span></div>'
+      +'<p>'+chk('②助成金の振り込みにおける受領に関する権限',s.payee==='代理人')+'</p>'
+      +'<div class="row2" style="margin:0 0 1mm 6mm;align-items:flex-end"><span style="flex:1;'+ln+'"><span class="small">代理人氏名（口座名義人）</span><br>'+esc(s.a2name)+'</span><span style="flex:2;'+ln+'"><span class="small">住所</span><br>'+esc(s.a2addr)+'</span></div>'
+      +'</div>'
+      +'<p class="small" style="margin-top:1.5mm">〈提出書類〉・ＴＳマーク付帯保険加入証（控え）　・領収証（原本）　・申請者（又は代理人）の本人確認書類</p>'
+      +'<table class="t mt"><tr><th class="w1 gray">職員使用</th><td class="gray small">本人確認【免・マイナンバー・その他（　　）】　代理人確認【免・マイナンバー・その他（　　）】　銀行コード／支店コード</td></tr></table>'
+      +'</div>';
+    }
+  };
+
+  var order=['reissue','hreissue','change','bank','refund','hrefund','tsmark'];
   var cur='reissue';
   var S={};
   function initState(id){
