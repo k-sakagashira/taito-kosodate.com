@@ -118,7 +118,7 @@ a{color:#164E8A}
 .types{display:flex;flex-wrap:wrap;gap:6px}.types .pill{padding:8px 14px}.types .pill[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
 /* 候補の保存・比較 */
 #cmpN{position:absolute;top:5px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#B25E00;color:#fff;font:700 11px/18px var(--round);text-align:center}#cmpN[hidden]{display:none}
-.star{flex:none;width:52px;border:0;background:none;font-size:24px;line-height:1;color:#8A7A3A}
+.star{flex:none;width:52px;border:0;background:none;font-size:24px;line-height:1;color:#75672E}
 .star[aria-pressed=true]{color:#B25E00}
 .fbar{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
 .fbar button,.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:700 13px var(--round);color:var(--ink);white-space:nowrap}
@@ -492,7 +492,9 @@ $('score').oninput=()=>{
   $('score').dataset.on=score()===null?'':'1';render()};
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;autoLast=false;render()});
 $('apply').onclick=()=>show('list');
-$('q').oninput=()=>{const q=$('q').value.replace(/\s/g,'');fill($('qlist'),q?DATA.filter(r=>(r.n+r.ad).includes(q)):[],q?'見つかりませんでした。':'')};
+// 全角・半角、大文字・小文字、ひらがな・カタカナ、空白や「・」の違いを気にせず探す
+const plain=s=>s.normalize('NFKC').toLowerCase().replace(/[\s・]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+$('q').oninput=()=>{const q=plain($('q').value);fill($('qlist'),q?DATA.filter(r=>plain(r.n+' '+r.ad).includes(q)):[],q?'見つかりませんでした。':'')};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>show('map'));
 $('dClose').onclick=()=>{const t=tab,y=back,x=backX;show(t,shared);if(scroller[t]){$(scroller[t]).scrollTop=y;$(scroller[t]).scrollLeft=x}};
 $('cmpClose').onclick=()=>show('list');
