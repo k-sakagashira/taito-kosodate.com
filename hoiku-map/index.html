@@ -112,6 +112,7 @@ a{color:#164E8A}
 .modes>span{padding:0 4px 0 10px}
 .modes button{border:0;background:none;border-radius:999px;padding:6px 10px;font:700 13px var(--round);color:var(--ink);white-space:nowrap}
 .modes button[aria-pressed=true]{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:359px){.modes>span{padding:0 2px 0 6px}.modes button{padding:6px 7px}}
 #legend small{display:block;font-size:11px;line-height:1.5}
 .types{display:flex;flex-wrap:wrap;gap:6px}.types .pill{padding:8px 14px}.types .pill[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
 /* 候補の保存・比較 */
@@ -141,7 +142,7 @@ table.cmp{table-layout:auto;width:max-content;min-width:100%;border-collapse:sep
 <header class="top">
   <button type="button" class="brand" id="brand"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M30 12c-1-5 2-8 5-8 0 3-1 5-3 8z" fill="#FFC400" stroke="#2A2112" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="36" r="22" fill="#FFC400" stroke="#2A2112" stroke-width="2.6"/><circle cx="24" cy="32" r="2.8" fill="#2A2112"/><circle cx="40" cy="32" r="2.8" fill="#2A2112"/><circle cx="20" cy="39" r="3.6" fill="#FF9E8F" opacity=".7"/><circle cx="44" cy="39" r="3.6" fill="#FF9E8F" opacity=".7"/><path d="M28 37h8l-4 6z" fill="#F08A24" stroke="#2A2112" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 58v4M38 58v4" stroke="#2A2112" stroke-width="2.4" stroke-linecap="round"/></svg><span><small>台東区 子育てナビ｜令和9年4月入園</small><h1>たいとう 保育園さがし</h1></span></button>
   <div class="chips" role="group" aria-label="クラスと募集"><span id="ages" style="display:contents"></span><button type="button" id="onlyBtn" aria-pressed="false">募集あり</button></div>
-  <div class="modes" id="modes" role="group" aria-label="ピンの数字"><span aria-hidden="true">ピン</span><button type="button" data-m="open" aria-pressed="true">募集</button><button type="button" data-m="first" aria-pressed="false">第1希望</button><button type="button" data-m="last" aria-pressed="false">前回の下限</button></div>
+  <div class="modes" id="modes" role="group" aria-label="ピンの数字"><span aria-hidden="true">ピン</span><button type="button" data-m="open" aria-pressed="true">募集数</button><button type="button" data-m="first" aria-pressed="false">第1希望数</button><button type="button" data-m="last" aria-pressed="false">前回の下限指数</button></div>
   <span class="born" id="born"></span>
 </header>
 <div id="legend"></div>
