@@ -38,7 +38,7 @@ a{color:var(--ink)}
 .tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current=page]{color:var(--ink)}
 .tabbar button[aria-current=page]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:4px;border-radius:0 0 4px 4px;background:var(--yellow-deep)}
-.leaflet-bottom{bottom:var(--tabh)}.leaflet-top{top:170px}
+.leaflet-bottom{bottom:var(--tabh)}.leaflet-top{top:212px}
 .fabs{position:absolute;z-index:1000;right:12px;bottom:calc(var(--tabh) + 30px)}
 .mini{border:2px solid var(--ink);background:var(--yellow);border-radius:999px;padding:10px 16px;font:900 14px var(--round);box-shadow:0 3px 0 var(--ink)}
 #legend{position:absolute;z-index:999;left:12px;bottom:calc(var(--tabh) + 30px);background:rgba(255,254,248,.95);border-radius:12px;padding:6px 10px;box-shadow:var(--shadow);font:700 11px/1.7 var(--round);max-width:62%}
@@ -52,7 +52,7 @@ a{color:var(--ink)}
 .sta{display:inline-block;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:700 11px var(--round);padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .sheet{position:absolute;z-index:1050;left:0;right:0;bottom:var(--tabh);max-height:58%;display:flex;flex-direction:column;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 .sheet.tall{max-height:calc(100% - var(--tabh) - 40px)}
-@media(min-width:720px){.sheet,.sheet.tall{left:auto;right:24px;bottom:calc(var(--tabh) + 16px);width:420px;border-radius:22px;max-height:calc(100% - var(--tabh) - 60px)}.leaflet-top.leaflet-right{right:auto;left:0}.leaflet-top{top:190px}}
+@media(min-width:720px){.sheet,.sheet.tall{left:auto;right:24px;bottom:calc(var(--tabh) + 16px);width:420px;border-radius:22px;max-height:calc(100% - var(--tabh) - 60px)}.leaflet-top.leaflet-right{right:auto;left:0}.leaflet-top{top:232px}}
 .shead{display:flex;align-items:center;gap:8px;padding:10px 12px 8px 16px;border-bottom:1px solid var(--line)}
 .shead h2{flex:1;min-width:0;margin:0;font:900 17px/1.35 var(--round)}
 .close{flex:none;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:4px 14px;font:700 13px var(--round)}
@@ -107,6 +107,13 @@ a{color:#164E8A}
 @media(max-width:419px){.chips{gap:4px;flex-wrap:nowrap}.chips button{padding:4px 8px;font-size:13px;white-space:nowrap}}
 @media(max-width:359px){.chips{gap:3px}.chips button{padding:3px 5px;font-size:12px}}
 
+/* ピンの数字の切り替え */
+.modes{pointer-events:auto;align-self:flex-start;display:flex;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:2px;box-shadow:0 1px 4px rgba(42,33,18,.18);font:700 11px var(--round);color:var(--soft)}
+.modes>span{padding:0 4px 0 10px}
+.modes button{border:0;background:none;border-radius:999px;padding:6px 10px;font:700 13px var(--round);color:var(--ink);white-space:nowrap}
+.modes button[aria-pressed=true]{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+#legend small{display:block;font-size:11px;line-height:1.5}
+.types{display:flex;flex-wrap:wrap;gap:6px}.types .pill{padding:8px 14px}.types .pill[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
 /* 候補の保存・比較 */
 #cmpN{position:absolute;top:5px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#B25E00;color:#fff;font:700 11px/18px var(--round);text-align:center}#cmpN[hidden]{display:none}
 .star{flex:none;width:52px;border:0;background:none;font-size:24px;line-height:1;color:#8A7A3A}
@@ -134,6 +141,7 @@ table.cmp{table-layout:auto;width:max-content;min-width:100%;border-collapse:sep
 <header class="top">
   <button type="button" class="brand" id="brand"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M30 12c-1-5 2-8 5-8 0 3-1 5-3 8z" fill="#FFC400" stroke="#2A2112" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="36" r="22" fill="#FFC400" stroke="#2A2112" stroke-width="2.6"/><circle cx="24" cy="32" r="2.8" fill="#2A2112"/><circle cx="40" cy="32" r="2.8" fill="#2A2112"/><circle cx="20" cy="39" r="3.6" fill="#FF9E8F" opacity=".7"/><circle cx="44" cy="39" r="3.6" fill="#FF9E8F" opacity=".7"/><path d="M28 37h8l-4 6z" fill="#F08A24" stroke="#2A2112" stroke-width="1.8" stroke-linejoin="round"/><path d="M26 58v4M38 58v4" stroke="#2A2112" stroke-width="2.4" stroke-linecap="round"/></svg><span><small>台東区 子育てナビ｜令和9年4月入園</small><h1>たいとう 保育園さがし</h1></span></button>
   <div class="chips" role="group" aria-label="クラスと募集"><span id="ages" style="display:contents"></span><button type="button" id="onlyBtn" aria-pressed="false">募集あり</button></div>
+  <div class="modes" id="modes" role="group" aria-label="ピンの数字"><span aria-hidden="true">ピン</span><button type="button" data-m="open" aria-pressed="true">募集</button><button type="button" data-m="first" aria-pressed="false">第1希望</button><button type="button" data-m="last" aria-pressed="false">前回の下限</button></div>
   <span class="born" id="born"></span>
 </header>
 <div id="legend"></div>
@@ -151,7 +159,7 @@ table.cmp{table-layout:auto;width:max-content;min-width:100%;border-collapse:sep
   <div class="sbody">
     <label class="field"><span>最寄り駅</span><select id="sta"><option value="">駅をえらぶ</option></select></label>
     <label class="field"><span>わが家の指数（任意）</span><input id="score" type="number" inputmode="numeric" placeholder="例：50"><small>入れると、ピンが前回の下限指数に変わり、それより上か下かで色分けします。送信も保存もしません。</small></label>
-    <label class="field"><span>園の種類</span><select id="type"><option value="">すべての種類</option><option value="認可">認可保育園</option><option value="こども園">こども園</option><option value="地域型">小規模・事業所内・家庭的</option></select></label>
+    <div class="field" role="group" aria-labelledby="typeL"><span id="typeL">園の種類（いくつでも）</span><div class="types" id="types"><button type="button" class="pill" data-t="認可" aria-pressed="false">認可保育園</button><button type="button" class="pill" data-t="こども園" aria-pressed="false">こども園</button><button type="button" class="pill" data-t="地域型" aria-pressed="false">小規模・事業所内・家庭的</button></div><small>何も選ばなければ、すべての種類を表示します。</small></div>
     <button type="button" class="btn" id="apply">この条件で一覧を見る</button>
   </div>
 </section>
@@ -180,7 +188,7 @@ table.cmp{table-layout:auto;width:max-content;min-width:100%;border-collapse:sep
 <p><b>数字の読み方</b></p>
 <ul>
 <li>今回＝令和9年4月入園、前回＝令和8年4月入園のことです。</li>
-<li>ピン：ふだんは今回の募集人数です。「条件」で指数を入れると、前回の下限指数との比較に変わります。</li>
+<li>ピン：地図の上のボタンで、今回の募集人数・今回の第1希望の人数・前回の下限指数を切り替えられます。「条件」で指数を入れると、前回の下限指数との比較に変わります。</li>
 <li>募集：令和9年4月の入園可能人数（令和8年12月9日現在）。今後変わることがあります。</li>
 <li>第1希望：同じ日現在の、その園を第1希望にした人数（台東区民・転入予定者）。第2希望以降の人も審査に加わるので、募集より少なくても入れるとは限りません。</li>
 <li>下限指数：<b>令和8年4月</b>の第一次利用調整で内定した人のいちばん低い指数。毎年変わります。同じ指数でも優先項目で入れないことがあります。</li>
@@ -229,25 +237,35 @@ const open=r=>r.a[age*2+1], first=r=>r.a[age*2];
 const label=v=>({'空':'空きあり','秘':'非公開','-':'－','x':''}[v]??v);
 const lastText=v=>({'空':'一次調整のあと空きあり','秘':'非公開','-':'なし（－）'}[v]??v);
 const score=()=>$('score').value===''?null:Number($('score').value);
-// ふだんは今回の募集人数、指数を入れたときだけ前回の下限で色分けする
-const byScore=()=>score()!==null;
+// ピンの数字：open=今回の募集、first=今回の第1希望、last=前回の下限。指数を入れると自動で last になる
+let mode='open', autoLast=false;
 function style(r){
-  const o=open(r), v=r.b[age], s=score(), n=Number(v);
-  if(o===0) return ['#fff','#5E5340','0'];
-  if(s===null){
-    if(o==null) return ['#B9B4A6','#2A2112','?'];
+  const o=open(r), f=first(r), v=r.b[age], s=score(), n=Number(v), gray=['#B9B4A6','#2A2112','?'];
+  if(mode==='open'){
+    if(o===0) return ['#fff','#5E5340','0'];
+    if(o==null) return gray;
     return o<=2?['#FFF0B3','#2A2112',o]:o<=5?['#FFC400','#2A2112',o]:['#1F7A4D','#fff',o];
   }
+  if(mode==='first'){
+    if(o==null||f==null) return gray;
+    if(o===0) return ['#fff','#5E5340',f];
+    return f<o?['#2F6FB0','#fff',f]:f===o?['#FFC400','#2A2112',f]:['#C8363C','#fff',f];
+  }
+  if(o===0) return ['#fff','#5E5340','×'];
   if(v==='空') return ['#1F7A4D','#fff','空'];
-  if(v==='秘'||v==='-') return ['#B9B4A6','#2A2112','?'];
+  if(v==='秘'||v==='-') return gray;
+  if(s===null) return ['#FFF0B3','#2A2112',v];
   return s>n?['#2F6FB0','#fff',v]:s===n?['#FFC400','#2A2112',v]:['#C8363C','#fff',v];
 }
 const pin=(r,on,fav)=>{const [bg,fg,t]=style(r);return `<span class="pin${on?' on':''}${fav?' fav':''}" style="background:${bg};color:${fg}"><i>${t}</i></span>`};
 function legend(){
-  const L=byScore()
-   ?[['#2F6FB0','前回の下限より上'],['#FFC400','同じ'],['#C8363C','下'],['#1F7A4D','前回は空きあり'],['#B9B4A6','前回の下限が不明'],['#fff','今回の募集0人']]
-   :[['#1F7A4D','6人以上'],['#FFC400','3〜5人'],['#FFF0B3','1〜2人'],['#fff','0人'],['#B9B4A6','園ごとの数字なし']];
-  $('legend').innerHTML=`<b>${byScore()?'前回の下限指数（令和8年4月）':'今回の募集人数（令和9年4月）'}</b>`+L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+  const [h,L,note]={
+    open:['今回の募集人数（令和9年4月）',[['#1F7A4D','6人以上'],['#FFC400','3〜5人'],['#FFF0B3','1〜2人'],['#fff','0人'],['#B9B4A6','園ごとの数字なし']]],
+    first:['今回の第1希望の人数（令和9年4月）',[['#C8363C','募集より多い'],['#FFC400','同じ'],['#2F6FB0','募集より少ない'],['#fff','募集0人'],['#B9B4A6','園ごとの数字なし']],'少なくても、入れるとは限りません'],
+    last:['前回の下限指数（令和8年4月）',[...(score()===null?[['#FFF0B3','前回の下限']]:[['#2F6FB0','前回の下限より上'],['#FFC400','同じ'],['#C8363C','下']]),['#1F7A4D','前回は空きあり'],['#B9B4A6','前回の下限が不明'],['#fff','×今回の募集0人']],score()===null?'「条件」で指数を入れると色分けします':'上でも、入れるとは限りません']
+  }[mode];
+  $('legend').innerHTML=`<b>${h}</b>`+L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+(note?`<small>${note}</small>`:'');
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
 }
 const wide=()=>innerWidth>=720;
 const map=window.L?L.map('map',{zoomControl:false,minZoom:13,maxZoom:18,maxBounds:[[35.665,139.73],[35.765,139.84]]}).setView([35.7135,139.7865],wide()?15:14):null;
@@ -265,9 +283,11 @@ if(map){
 const dist=r=>{const k=Math.PI/180,x=(r.lng-origin[1])*k*Math.cos(origin[0]*k),y=(r.lat-origin[0])*k;return Math.hypot(x,y)*6371000};
 const distText=r=>{if(!origin)return '';const m=dist(r);return m<1000?`約${Math.round(m/10)*10}m`:`約${(m/1000).toFixed(1)}km`};
 function lineKey(r){const v=r.b[age];return v==='空'?0:v==='秘'?998:v==='-'||v==='x'?999:+v}
+const kind=r=>/こども園/.test(r.t)?'こども園':/公立|認可/.test(r.t)?'認可':'地域型';
+const types=new Set();
+function setTypes(){document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',types.has(b.dataset.t)))}
 function filtered(){
-  const t=$('type').value;
-  const list=DATA.filter(r=>(favOnly?isFav(r):r.b[age]!=='x')&&(!only||open(r)>0||home(r))&&(!t||(t==='認可'?/公立|認可/.test(r.t)&&!/こども園/.test(r.t):t==='こども園'?/こども園/.test(r.t):/小規模|事業所|家庭的/.test(r.t))));
+  const list=DATA.filter(r=>(favOnly?isFav(r):r.b[age]!=='x')&&(!only||open(r)>0||home(r))&&(!types.size||types.has(kind(r))));
   const by=$('sort').value;
   return list.sort((a,b)=>by==='open'?(open(b)??-1)-(open(a)??-1):by==='low'?lineKey(a)-lineKey(b):by==='near'&&origin?dist(a)-dist(b):0);
 }
@@ -321,7 +341,7 @@ function favBar(){
   if(!n){b.textContent='☆を押すと候補に入り、あとで比べられます';return}
   b.innerHTML=`<button type="button" aria-pressed="${favOnly}">候補だけ（${n}）</button>${n>1?'<button type="button">比べる</button>':''}<button type="button">共有</button>`;
   const B=[...b.children];
-  B[0].onclick=()=>{favOnly=!favOnly;if(favOnly){only=false;$('onlyBtn').setAttribute('aria-pressed',false);$('type').value=''}render();$('list').scrollTop=0;$('fbar').firstChild.focus()};
+  B[0].onclick=()=>{favOnly=!favOnly;if(favOnly){only=false;$('onlyBtn').setAttribute('aria-pressed',false);types.clear();setTypes()}render();$('list').scrollTop=0;$('fbar').firstChild.focus()};
   if(n>1)B[1].onclick=()=>show('cmp');
   B[B.length-1].onclick=share;
 }
@@ -381,9 +401,13 @@ $('sta').onchange=e=>pickSta(e.target.value);
 $('sta2').onchange=e=>e.target.value==='here'?locate():pickSta(e.target.value);
 $('here').onclick=locate;
 $('onlyBtn').onclick=()=>{only=!only;$('onlyBtn').setAttribute('aria-pressed',only);render()};
-$('type').onchange=()=>render();
+document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;types.has(t)?types.delete(t):types.add(t);setTypes();render()});
 $('sort').onchange=()=>{if($('sort').value==='near'&&!origin){$('sort').value='';toast('先に駅か現在地をえらんでください');$('sta2').focus()}render()};
-$('score').oninput=render;
+$('score').oninput=()=>{
+  if(score()===null){if(autoLast)mode='open';autoLast=false}
+  else if(!$('score').dataset.on){autoLast=mode!=='last';mode='last'}
+  $('score').dataset.on=score()===null?'':'1';render()};
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;autoLast=false;render()});
 $('apply').onclick=()=>show('list');
 $('q').oninput=()=>{const q=$('q').value.replace(/\s/g,'');fill($('qlist'),q?DATA.filter(r=>(r.n+r.ad).includes(q)):[],q?'見つかりませんでした。':'')};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>show('map'));
